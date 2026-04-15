@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MMS - Member Management System | NDE OttGat</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+    <div id="app">
+        <div id="loginPage" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-900 via-purple-800 to-blue-900">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md mx-4 transform transition-all">
+                <div class="text-center mb-10">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg rotate-3">
+                        <i class="fas fa-lock text-white text-4xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">NDE OttGat</h2>
+                    <p class="text-gray-500 font-medium uppercase tracking-widest text-xs mt-1">Secure Member Portal</p>
+                </div>
+                
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 text-xs font-bold mb-2 uppercase tracking-wider">Email Address</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                <i class="fas fa-user-circle"></i>
+                            </span>
+                            <input type="email" id="loginEmail" required 
+                                class="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition" 
+                                placeholder="name@example.com">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 text-xs font-bold mb-2 uppercase tracking-wider">Security Key / Member ID</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                <i class="fas fa-fingerprint"></i>
+                            </span>
+                            <input type="password" id="loginPassword" required 
+                                class="w-full pl-10 pr-12 py-3 border-2 border-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition" 
+                                placeholder="••••••••">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-purple-600 focus:outline-none">
+                                <i id="passwordIcon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mt-2 italic">Staff: Use Password | Members: Use Member ID</p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center text-sm text-gray-600">
+                            <input type="checkbox" class="rounded text-purple-600 mr-2"> Remember me
+                        </label>
+                        <a href="#" onclick="showForgotPassword()" class="text-sm font-semibold text-purple-600 hover:text-purple-800">Forgot?</a>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3 px-4 rounded-xl hover:shadow-xl transform active:scale-95 transition-all duration-200">
+                        Access Portal
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="forgotPasswordModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl p-8 w-full max-w-md mx-4 shadow-2xl">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Account Recovery</h3>
+                    <p class="text-gray-500 text-sm mt-1">Staff password recovery. Members must contact administration if Member ID is lost.</p>
+                </div>
+                <input type="email" id="resetEmail" placeholder="Enter staff email" 
+                    class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl mb-6 focus:ring-2 focus:ring-purple-500 outline-none">
+                <div class="flex space-x-3">
+                    <button onclick="sendResetToken()" class="flex-1 bg-indigo-600 text-white py-3 rounded-xl font-bold hover:bg-indigo-700 transition">Request Reset</button>
+                    <button onclick="closeForgotPassword()" class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-xl font-bold hover:bg-gray-200 transition">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mainApp" style="display: none;" class="flex">
+            <button onclick="toggleMobileMenu()" class="md:hidden fixed bottom-6 right-6 z-50 bg-purple-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+
+            <aside id="sidebar" class="fixed left-0 top-0 h-full w-72 bg-gray-900 text-gray-300 shadow-2xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-40 overflow-y-auto border-r border-gray-800">
+                <div class="p-8 border-b border-gray-800 flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center shadow-lg">
+                        <i class="fas fa-cube text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white tracking-tight">MMS PRO</h2>
+                        <p class="text-[10px] uppercase tracking-widest text-purple-400 font-bold">NDE Ottawa-Gatineau</p>
+                    </div>
+                </div>
+
+                <nav class="mt-8 px-4 space-y-2">
+                    <a href="#" onclick="showDashboard()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt w-6 group-hover:text-purple-400"></i>
+                        <span class="ml-3 font-medium">Dashboard</span>
+                    </a>
+                    <a href="#" onclick="showEspaceMembres()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="espace-membres">
+                        <i class="fas fa-users w-6 group-hover:text-purple-400"></i>
+                        <span class="ml-3 font-medium">Espace Membres</span>
+                    </a>
+                    <a href="#" onclick="showTresorerie()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="tresorerie">
+                        <i class="fas fa-coins w-6 group-hover:text-purple-400"></i>
+                        <span class="ml-3 font-medium">Trésorerie</span>
+                    </a>
+                    <a href="#" onclick="showRpnMgmt()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="rpn-mgmt">
+                        <i class="fas fa-hand-holding-heart w-6 group-hover:text-purple-400"></i>
+                        <span class="ml-3 font-medium">RPN Mgmnt</span>
+                    </a>
+                    <a href="#" onclick="showCensorat()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="censorat">
+                        <i class="fas fa-gavel w-6 group-hover:text-purple-400"></i>
+                        <span class="ml-3 font-medium">Censorat</span>
+                    </a>
+                    <a href="#" onclick="showSecretariat()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="secretariat">
+                        <i class="fas fa-file-alt w-6 group-hover:text-purple-400"></i>
+                        <span class="ml-3 font-medium">Secrétariat</span>
+                    </a>
+                    <a href="#" onclick="showRapports()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="rapports">
+                        <i class="fas fa-chart-line w-6 group-hover:text-purple-400"></i>
+                        <span class="ml-3 font-medium">Rapports</span>
+                    </a>
+                    <div class="pt-4 mt-4 border-t border-gray-800">
+                        <a href="#" onclick="showAdmin()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="admin" id="adminMenu" style="display: none;">
+                            <i class="fas fa-user-shield w-6 group-hover:text-purple-400"></i>
+                            <span class="ml-3 font-medium">Admin</span>
+                        </a>
+                    </div>
+                </nav>
+
+                <div class="absolute bottom-0 w-full p-6 border-t border-gray-800 bg-gray-900">
+                    <button onclick="logout()" class="flex items-center w-full px-4 py-3 text-gray-400 hover:text-red-400 hover:bg-red-950/30 rounded-xl transition">
+                        <i class="fas fa-sign-out-alt w-6"></i>
+                        <span class="ml-3 font-bold uppercase tracking-widest text-xs">Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            <main class="flex-1 md:ml-72 min-h-screen bg-gray-50 transition-all duration-300">
+                <header id="topNavBar" class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+                    <div class="flex items-center justify-between px-6 py-4">
+                        <div class="flex space-x-2 overflow-x-auto no-scrollbar" id="topNavLinks"></div>
+                        <div id="userBadge" class="hidden md:flex items-center space-x-3 text-sm font-medium text-gray-700 bg-gray-100 px-4 py-2 rounded-full">
+                            <span id="userNameDisplay">Loading...</span>
+                            <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="pageContent" class="p-6 md:p-10 max-w-7xl mx-auto"></div>
+            </main>
+        </div>
+    </div>
+
+    <div id="modalContainer"></div>
+
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('loginPassword');
+            const icon = document.getElementById('passwordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

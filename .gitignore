@@ -1,0 +1,24 @@
+# --- SECRETS & CREDENTIALS ---
+# Never upload your real passwords or keys
+.env
+
+# --- DEPENDENCIES ---
+# No need to upload these; 'npm install' recreates them on the server
+node_modules/
+package-lock.json
+
+# --- LOGS ---
+# Server error logs and debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+logs/
+
+# --- DATABASE ---
+# Don't track your raw SQL exports (which contain user data)
+database.sql
+
+# --- OS FILES ---
+.DS_Store
+Thumbs.db
