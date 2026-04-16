@@ -1,24 +1,28 @@
 # --- SECRETS & CREDENTIALS ---
-# Never upload your real passwords or keys
 .env
 
 # --- DEPENDENCIES ---
-# No need to upload these; 'npm install' recreates them on the server
 node_modules/
-package-lock.json
+# REMOVED package-lock.json (Recommended to track this)
+
+# --- BUILD OUTPUT ---
+dist/
+build/
+.cache/
 
 # --- LOGS ---
-# Server error logs and debug logs
+*.log
+logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-*.log
-logs/
 
 # --- DATABASE ---
-# Don't track your raw SQL exports (which contain user data)
+# Good call on this—keep sensitive data out!
 database.sql
+*.sqlite
 
-# --- OS FILES ---
+# --- OS & IDE FILES ---
 .DS_Store
 Thumbs.db
+.vscode/
