@@ -27,6 +27,49 @@ body {
     border-left: 4px solid var(--accent);
 }
 
+/* Light brown active state - using a warm amber/tan hex */
+.menu-item-active {
+    background-color: #dcb07a !important; 
+    color: #3e2723 !important; /* Darker text for contrast */
+    font-weight: 700 !important;
+}
+
+/* Ensure icons also change color when active */
+.menu-item-active i {
+    color: #3e2723 !important;
+}
+
+/* Table Hover Effect */
+.mms-table tbody tr {
+    transition: all 0.2s ease;
+    cursor: default;
+}
+.mms-table tbody tr:hover {
+    background-color: rgba(220, 176, 122, 0.1); /* Very light version of your brown */
+    transform: scale(1.002);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Negative amounts in Red */
+.text-negative {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* Table Header Sorting cursor */
+.sortable-header {
+    cursor: pointer;
+    user-select: none;
+}
+.sortable-header:hover {
+    background-color: #e6e7e9;
+}
+.sortable-header:after {
+    content: ' \2195'; /* Up-down arrow icon */
+    opacity: 0.3;
+    font-size: 0.8em;
+}
+
 /* Hide scrollbar for top navigation links while maintaining functionality */
 .no-scrollbar::-webkit-scrollbar {
     display: none;

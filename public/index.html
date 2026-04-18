@@ -95,38 +95,45 @@
                 </div>
 
                 <nav class="mt-8 px-4 space-y-2">
-                    <a href="#" onclick="showDashboard()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="dashboard">
-                        <i class="fas fa-tachometer-alt w-6 group-hover:text-purple-400"></i>
+                    <a href="#" onclick="navigateTo('dashboard')" class="menu-item group flex items-center px-4 py-3 rounded-xl transition" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt w-6"></i>
                         <span class="ml-3 font-medium">Dashboard</span>
                     </a>
-                    <a href="#" onclick="showEspaceMembres()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="espace-membres">
-                        <i class="fas fa-users w-6 group-hover:text-purple-400"></i>
+
+                    <a href="#" onclick="navigateTo('espace-membres')" class="menu-item group flex items-center px-4 py-3 rounded-xl transition" data-page="espace-membres">
+                        <i class="fas fa-user-circle w-6"></i>
                         <span class="ml-3 font-medium">Espace Membres</span>
                     </a>
-                    <a href="#" onclick="showTresorerie()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="tresorerie">
-                        <i class="fas fa-coins w-6 group-hover:text-purple-400"></i>
+
+                    <a href="#" onclick="navigateTo('tresorerie')" class="menu-item group flex items-center px-4 py-3 rounded-xl transition" data-page="tresorerie">
+                        <i class="fas fa-coins w-6"></i>
                         <span class="ml-3 font-medium">Trésorerie</span>
                     </a>
-                    <a href="#" onclick="showRpnMgmt()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="rpn-mgmt">
-                        <i class="fas fa-hand-holding-heart w-6 group-hover:text-purple-400"></i>
+
+                    <a href="#" onclick="navigateTo('rpn-mgmt')" class="menu-item group flex items-center px-4 py-3 rounded-xl transition" data-page="rpn-mgmt">
+                        <i class="fas fa-hand-holding-heart w-6"></i>
                         <span class="ml-3 font-medium">RPN Mgmnt</span>
                     </a>
-                    <a href="#" onclick="showCensorat()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="censorat">
-                        <i class="fas fa-gavel w-6 group-hover:text-purple-400"></i>
+
+                    <a href="#" onclick="navigateTo('censorat')" class="menu-item group flex items-center px-4 py-3 rounded-xl transition" data-page="censorat">
+                        <i class="fas fa-gavel w-6"></i>
                         <span class="ml-3 font-medium">Censorat</span>
                     </a>
-                    <a href="#" onclick="showSecretariat()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="secretariat">
-                        <i class="fas fa-file-alt w-6 group-hover:text-purple-400"></i>
+
+                    <a href="#" onclick="navigateTo('secretariat')" class="menu-item group flex items-center px-4 py-3 rounded-xl transition" data-page="secretariat">
+                        <i class="fas fa-file-alt w-6"></i>
                         <span class="ml-3 font-medium">Secrétariat</span>
                     </a>
-                    <a href="#" onclick="showRapports()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="rapports">
-                        <i class="fas fa-chart-line w-6 group-hover:text-purple-400"></i>
+
+                    <a href="#" onclick="navigateTo('rapports')" class="menu-item group flex items-center px-4 py-3 rounded-xl transition" data-page="rapports">
+                        <i class="fas fa-chart-line w-6"></i>
                         <span class="ml-3 font-medium">Rapports</span>
                     </a>
+
                     <div class="pt-4 mt-4 border-t border-gray-800">
-                        <a href="#" onclick="showAdmin()" class="menu-item group flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 hover:text-white transition" data-page="admin" id="adminMenu" style="display: none;">
-                            <i class="fas fa-user-shield w-6 group-hover:text-purple-400"></i>
-                            <span class="ml-3 font-medium">Admin</span>
+                        <a href="#" onclick="navigateTo('admin')" class="menu-item group flex items-center px-4 py-3 rounded-xl transition" data-page="admin" id="adminMenu">
+                            <i class="fas fa-user-shield w-6"></i>
+                            <span class="ml-3 font-medium">Admin Panel</span>
                         </a>
                     </div>
                 </nav>
@@ -144,7 +151,7 @@
                     <div class="flex items-center justify-between px-6 py-4">
                         <div class="flex space-x-2 overflow-x-auto no-scrollbar" id="topNavLinks"></div>
                         <div id="userBadge" class="hidden md:flex items-center space-x-3 text-sm font-medium text-gray-700 bg-gray-100 px-4 py-2 rounded-full">
-                            <span id="userNameDisplay">Loading...</span>
+                            <span id="userName">Loading...</span>
                             <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
                         </div>
                     </div>
